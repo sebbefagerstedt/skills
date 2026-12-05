@@ -1,0 +1,16 @@
+{
+  "name": "orders-service",
+  "private": true,
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "test": "vitest run",
+    "test:one": "vitest run --",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node-pg-migrate up -m db/migrations",
+    "db:new": "node-pg-migrate create -m db/migrations"
+  },
+  "dependencies": { "date-fns": "^4.1.0", "pg": "^8.13.0" },
+  "devDependencies": { "@changesets/cli": "^2.27.0", "@commitlint/cli": "^19.0.0", "@commitlint/config-conventional": "^19.0.0", "husky": "^9.1.0", "vitest": "^2.1.0", "tsx": "^4.19.0", "typescript": "^5.6.0", "eslint": "^9.14.0", "node-pg-migrate": "^7.7.0" }
+}

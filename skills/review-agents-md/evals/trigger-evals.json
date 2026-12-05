@@ -1,22 +1,132 @@
 [
-  {"query": "review my AGENTS.md, it's way too long", "should_trigger": true, "set": "train"},
-  {"query": "The agent keeps ignoring our rule about not touching packages/db/migrations. It's in AGENTS.md line 40-something. Why?", "should_trigger": true, "set": "train"},
-  {"query": "can you split our CLAUDE.md into smaller pieces? it's 600 lines", "should_trigger": true, "set": "train"},
-  {"query": "Audit the instruction files opencode loads in this repo and tell me what's wasting context", "should_trigger": true, "set": "train"},
-  {"query": "trim agents.md pls", "should_trigger": true, "set": "train"},
-  {"query": "We pull CONTRIBUTING.md and the whole docs folder into opencode.json instructions. Is that a problem?", "should_trigger": true, "set": "validation"},
-  {"query": "Our project rules for the coding agent contradict each other between the root and apps/web. Sort it out, but just propose for now.", "should_trigger": true, "set": "validation"},
-  {"query": "is there anything in our AGENTS.md the model would do anyway?", "should_trigger": true, "set": "validation"},
-  {"query": "Review my SKILL.md in skills/pdf-tools", "should_trigger": false, "set": "train"},
-  {"query": "Write an AGENTS.md for this repo from scratch", "should_trigger": false, "set": "train"},
-  {"query": "add a line to AGENTS.md saying we use pnpm", "should_trigger": false, "set": "train"},
-  {"query": "Review the README and make the install section shorter", "should_trigger": false, "set": "train"},
-  {"query": "review this PR, it touches packages/db/migrations", "should_trigger": false, "set": "train"},
-  {"query": "set up an opencode permission so the agent can't push to main", "should_trigger": false, "set": "train"},
-  {"query": "Summarize CONTRIBUTING.md for a new hire", "should_trigger": false, "set": "validation"},
-  {"query": "write evals for my summarize-tickets skill", "should_trigger": false, "set": "validation"},
-  {"query": "our system prompt for the support chatbot is too long, can you shorten it", "should_trigger": false, "set": "validation"},
-  {"query": "Review the agents in .opencode/agents/ and check their permissions are right", "should_trigger": false, "set": "validation"},
-  {"query": "every new session starts with ~4k tokens of project rules before I've typed anything. can we slim that down without the agent forgetting stuff?", "should_trigger": true, "set": "validation"},
-  {"query": "our AGENTS.md says to use pnpm but the agent keeps running npm install. add a permission so it can't", "should_trigger": false, "set": "validation"}
+  {
+    "query": "review my AGENTS.md, it's way too long",
+    "should_trigger": true,
+    "set": "train"
+  },
+  {
+    "query": "The agent keeps ignoring our rule about not touching packages/db/migrations. It's in AGENTS.md line 40-something. Why?",
+    "should_trigger": true,
+    "set": "train"
+  },
+  {
+    "query": "can you split our CLAUDE.md into smaller pieces? it's 600 lines",
+    "should_trigger": true,
+    "set": "train"
+  },
+  {
+    "query": "Audit the instruction files opencode loads in this repo and tell me what's wasting context",
+    "should_trigger": true,
+    "set": "train"
+  },
+  {
+    "query": "trim agents.md pls",
+    "should_trigger": true,
+    "set": "train"
+  },
+  {
+    "query": "We pull CONTRIBUTING.md and the whole docs folder into opencode.json instructions. Is that a problem?",
+    "should_trigger": true,
+    "set": "validation"
+  },
+  {
+    "query": "Our project rules for the coding agent contradict each other between the root and apps/web. Sort it out, but just propose for now.",
+    "should_trigger": true,
+    "set": "validation"
+  },
+  {
+    "query": "is there anything in our AGENTS.md the model would do anyway?",
+    "should_trigger": true,
+    "set": "validation"
+  },
+  {
+    "query": "Review my SKILL.md in skills/pdf-tools",
+    "should_trigger": false,
+    "set": "train"
+  },
+  {
+    "query": "Write an AGENTS.md for this repo from scratch",
+    "should_trigger": false,
+    "set": "train"
+  },
+  {
+    "query": "add a line to AGENTS.md saying we use pnpm",
+    "should_trigger": false,
+    "set": "train"
+  },
+  {
+    "query": "Review the README and make the install section shorter",
+    "should_trigger": false,
+    "set": "train"
+  },
+  {
+    "query": "review this PR, it touches packages/db/migrations",
+    "should_trigger": false,
+    "set": "train"
+  },
+  {
+    "query": "set up an opencode permission so the agent can't push to main",
+    "should_trigger": false,
+    "set": "train"
+  },
+  {
+    "query": "Summarize CONTRIBUTING.md for a new hire",
+    "should_trigger": false,
+    "set": "validation"
+  },
+  {
+    "query": "write evals for my summarize-tickets skill",
+    "should_trigger": false,
+    "set": "validation"
+  },
+  {
+    "query": "our system prompt for the support chatbot is too long, can you shorten it",
+    "should_trigger": false,
+    "set": "validation"
+  },
+  {
+    "query": "Review the agents in .opencode/agents/ and check their permissions are right",
+    "should_trigger": false,
+    "set": "validation"
+  },
+  {
+    "query": "every new session starts with ~4k tokens of project rules before I've typed anything. can we slim that down without the agent forgetting stuff?",
+    "should_trigger": true,
+    "set": "validation"
+  },
+  {
+    "query": "our AGENTS.md says to use pnpm but the agent keeps running npm install. add a permission so it can't",
+    "should_trigger": false,
+    "set": "validation"
+  },
+  {
+    "query": "Our AGENTS.md is short but the agent still gets things wrong. Is it actually any good?",
+    "should_trigger": true,
+    "set": "train"
+  },
+  {
+    "query": "check our CLAUDE.md for anything that shouldn't be committed, like tokens or internal hosts",
+    "should_trigger": true,
+    "set": "train"
+  },
+  {
+    "query": "does our AGENTS.md still match the repo? I think half the commands changed",
+    "should_trigger": true,
+    "set": "validation"
+  },
+  {
+    "query": "our agent rules are full of IMPORTANT and ALL CAPS, is that still how you should write them for current models?",
+    "should_trigger": true,
+    "set": "validation"
+  },
+  {
+    "query": "scan the repo for leaked API keys",
+    "should_trigger": false,
+    "set": "train"
+  },
+  {
+    "query": "write a system prompt for our code review bot",
+    "should_trigger": false,
+    "set": "validation"
+  }
 ]

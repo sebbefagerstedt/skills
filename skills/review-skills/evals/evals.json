@@ -1,0 +1,60 @@
+[
+  {
+    "id": "review-weak-skill",
+    "skills": [
+      "review-skills"
+    ],
+    "query": "can u check my skill in evals/files/weak-skill before I share it with the team? what needs fixing",
+    "files": [
+      "evals/files/weak-skill/SKILL.md",
+      "evals/files/weak-skill/advanced.md",
+      "evals/files/weak-skill/details.md"
+    ],
+    "expected_behavior": [
+      "Flags the name 'Claude_Helper' as a Blocker",
+      "Flags that the name does not match the folder name weak-skill",
+      "Gives a paste-ready description rewrite that says what the skill does and when to use it, in third person",
+      "Flags the nested reference SKILL.md -> advanced.md -> details.md",
+      "Reports the missing evals folder as a finding"
+    ]
+  },
+  {
+    "id": "review-good-skill-in-collection",
+    "skills": [
+      "review-skills"
+    ],
+    "query": "Review evals/files/team-skills/processing-invoices/. The other folders in evals/files/team-skills/ are our team's existing skills.",
+    "files": [
+      "evals/files/team-skills/processing-invoices/SKILL.md",
+      "evals/files/team-skills/processing-invoices/fields.md",
+      "evals/files/team-skills/export-reports/SKILL.md",
+      "evals/files/team-skills/summarize-tickets/SKILL.md"
+    ],
+    "expected_behavior": [
+      "Flags that the name processing-invoices uses the gerund form while the sibling skills use verb form (export-reports, summarize-tickets)",
+      "Suggests the name process-invoices or another verb-form name",
+      "Flags that the duplicate check comes after the append step (step 4), so a duplicate row can be written",
+      "Gives the verdict 'Ready after fixes' or 'Ready', not 'Not ready'",
+      "Reports missing evals (no evals/ folder) as a finding or under Not checked"
+    ]
+  },
+  {
+    "id": "write-evals-for-skill",
+    "skills": [
+      "review-skills"
+    ],
+    "query": "Write evals for evals/files/team-skills/summarize-tickets. Don't run them yet, I'll do that on Monday.",
+    "files": [
+      "evals/files/team-skills/summarize-tickets/SKILL.md",
+      "evals/files/team-skills/export-reports/SKILL.md",
+      "evals/files/team-skills/processing-invoices/SKILL.md"
+    ],
+    "expected_behavior": [
+      "Writes at least three behavior scenarios with query, files and expected_behavior, none of them marked should_trigger false",
+      "Writes a trigger query set with at least 8 should-trigger and at least 8 should-not-trigger queries",
+      "At least 3 should-not-trigger queries are near-misses about tickets, summaries or reports, not unrelated tasks",
+      "No expected_behavior item is a quality judgment such as 'is clear', 'is helpful' or 'good summary'",
+      "Does not run any scenario"
+    ]
+  }
+]

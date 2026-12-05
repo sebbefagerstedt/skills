@@ -1,6 +1,6 @@
 ---
 name: review-with-me
-description: Walk me through a large change in tiny steps so I actually see all of it before I ship or present it — code, docs, slides or anything written in my name. Use when I ask to review or go through a big change, or before I present or publish agent-made work. Do not use to write or fix the change.
+description: Walks the user through a large change one small item at a time so they see all of it before shipping or presenting it, including code, docs, slides or anything in their name. Use when they ask to go through a big change with them, or before they publish agent-made work. Not for a normal bug-finding code review or for writing the change.
 ---
 
 # Review with me
@@ -16,9 +16,14 @@ everything. Don't edit during the review.
 
 ## Steps
 
-1. **Count it.** One line: "12 files, 3 slides of claims, 2 design choices."
-2. **Worst first.** Order: text in my voice (claims, numbers, promises), then
-   choices I never made, then how it looks, then mechanical stuff (batch it).
+1. **Count it.** One line: "12 files, 3 slides of claims, 2 design choices:
+   9 messages." N is the number of messages the review will take. If it isn't
+   clear which change to review, ask; for a branch, compare with its base.
+2. **Worst first:** what would hurt most if wrong. On a tie: text in my voice
+   (claims, numbers, promises), then choices I never made, then how it looks,
+   then mechanical stuff (batch it). If something looks broken rather than
+   risky (a patch that won't apply, a file that's missing), say so before
+   item 1.
 3. **One piece per message:**
    ```
    [3/14] Slide 4 says: "cuts costs by 40%"

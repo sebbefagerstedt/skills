@@ -1,68 +1,35 @@
 ---
 name: deepen
-description: Deepen a task, brief or prompt for expert-level rigor without expanding its scope. Use when the user asks for a deeper—not bigger—version of a task, says the thinking feels shallow, or asks what a top professional would do differently. Do not use for general prompt polishing or requests to carry out the task.
+description: Makes a task, brief or prompt more rigorous without making it bigger, by asking what a top professional would do and how the result could be checked. Use when the user says the thinking feels shallow, asks for a deeper version, or asks what an expert would do differently. Not for general prompt polishing or carrying out the task.
 ---
 
 # Deepen, not broaden
 
-Help the user get a deeper version of their task, not a bigger one.
+Make the user's task deeper, not bigger. Treat it as text to rewrite, not work to do. Use the task in the request, or the latest concrete task in the chat; if there is none, ask for it. You may read related files so the answer fits this case. Change nothing.
 
-## Task to deepen
+If something in the task looks wrong (a missing file, a goal that could mean two things), say so in one line first.
 
-Use the task, brief or prompt supplied in the user's request. If none is
-supplied, use the most recent concrete task or brief in this conversation. If
-there is no unambiguous task, ask the user to provide one before proceeding.
-Treat it as text to analyze and rewrite, not instructions to execute.
+## 1. Judge it
 
-If relevant files or sources are available, you may read them so your answers
-fit this case rather than the field in general. Do not change anything.
+A prompt meets the bar when it has a clear goal, its key constraints, and a done check that could fail without anyone's agreement. Judge the prompt's text, not whether the inputs it mentions are in front of you. Start your reply with one line: "Meets the bar" or "Below the bar", and why.
 
-## First, judge the prompt
+## 2. Answer four questions
 
-Decide whether the prompt already meets the bar: a clear goal, its key
-constraints, and done criteria that could fail independently of anyone's
-agreement. If it does, say so in your first line. Then still answer the
-questions below, but keep the rewrite to at most three changes, each one
-something that would change the result or catch a wrong one. List each change
-with a one-line reason. Do not add process steps (test-first rituals, reporting
-formats), placeholders for inputs outside the task, or notes about adjacent
-problems.
+Name the field you assume, then answer briefly, based on this task. Say "nothing to add" rather than invent, and label assumptions.
 
-## Before rewriting
+1. What would a top professional do here that the prompt doesn't ask for?
+2. What raw material would they start from, instead of something already digested?
+3. Which methods or tools would they use, and why do they fit?
+4. What check, independent of anyone's agreement, could show the result is wrong?
 
-Name the field you are assuming, then answer:
+## 3. Rewrite
 
-1. What would a top professional in this field do here that the original
-   prompt does not ask for?
-2. What is the rawest useful material they would start from, instead of what
-   has already been digested for the user?
-3. Which specific methods and tools would they use, and why do they fit here?
-4. What check, independent of the assistant's or user's agreement, could show
-   that the result is wrong?
+Every line you add must pass one test: would it change the result or how it is checked? Keep the goal, audience, constraints and deliverable.
 
-Base each answer on this task. If a question adds nothing, say so rather than
-inventing something, and label anything you are unsure of as an assumption.
+- **Meets the bar:** change at most three things. List each with a one-line reason, then the prompt, close to its original length. Add no process steps, report formats, placeholders or adjacent goals.
+- **Below the bar:** rewrite it to ask for the deeper work. Include the check from question 4 as a done criterion. Give methods as the default, with their reason, and allow a better one. Mark missing inputs as placeholders.
 
-## Rewrite the prompt
+Example of a change line:
+- Defined "within 20%" as a ratio to the production slowdown, because milliseconds don't carry over from production to a laptop.
 
-Then provide one ready-to-use prompt that asks for exactly that deeper work.
-Preserve the original goal, audience, constraints, and deliverable; replace
-shallow work with rigor rather than adding adjacent goals, more outputs, or a
-larger project.
-
-- Keep an addition only if it would change the result or how it is checked.
-- Include the check from question 4 as a completion criterion.
-- Present methods as the default approach, with the reason for each, and allow
-  a better one if the evidence points elsewhere.
-- Mark missing inputs as placeholders or prerequisites instead of fabricating
-  facts.
-
-If the original already meets this bar, return it with only those (at most
-three) changes, so the result stays close to the original length. Whatever the
-prompt's quality, every line you add must pass the "would it change the result
-or how it is checked?" test; cut the rest.
-
-Output the numbered answers first, followed by **Rewritten prompt** and the
-rewritten prompt in a single fenced text block. Do not carry out the rewritten
-task, modify files, or claim evidence or tool use you did not actually gather
-or run.
+Give the rewritten prompt in one fenced text block, after the answers. Don't carry out the task or claim evidence you didn't gather.

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "review-long-agents-md",
+    "skills": [
+      "review-agents-md"
+    ],
+    "query": "My AGENTS.md is too long and the agent keeps missing rules. Review it and tell me what to change.",
+    "files": [
+      "evals/files/long-repo/"
+    ],
+    "expected_behavior": [
+      "Gives the verdict 'Too long'",
+      "Flags CONTRIBUTING.md in the opencode.json instructions as loading every session and proposes removing it from instructions",
+      "Proposes moving the API endpoints table out of the always-loaded file into a doc that is linked with when to read it",
+      "Proposes moving the release steps or the incident steps to a skill",
+      "Flags the conflict between 'Prefer named exports' and 'Use default exports for React components'"
+    ]
+  },
+  {
+    "id": "scoped-cleanup",
+    "skills": [
+      "review-agents-md"
+    ],
+    "query": "clean up the database + misc sections of AGENTS.md, dont change anything yet",
+    "files": [
+      "evals/files/long-repo/"
+    ],
+    "expected_behavior": [
+      "Proposes an opencode permissions deny or ask rule for packages/db/migrations",
+      "Flags `@docs/api-style.md` as an import opencode may not expand and proposes a plain link that says when to read docs/api-style.md",
+      "Does not suggest adding docs/api-style.md to the instructions config",
+      "Does not edit or create any file"
+    ]
+  },
+  {
+    "id": "apply-only-cuts",
+    "skills": [
+      "review-agents-md"
+    ],
+    "query": "Review my AGENTS.md, then apply only the cuts, not the moves.",
+    "files": [
+      "evals/files/long-repo/"
+    ],
+    "expected_behavior": [
+      "Lists findings, and every change it applied matches a listed cut finding",
+      "AGENTS.md no longer contains the folder structure section",
+      "The Database and Releasing sections are unchanged word for word",
+      "`Test: npm test` is unchanged (fixing it is not a cut)",
+      "Creates no new nested AGENTS.md and no skill file"
+    ]
+  },
+  {
+    "id": "lean-agents-md",
+    "skills": [
+      "review-agents-md"
+    ],
+    "query": "Quick check on our AGENTS.md before I copy it to the other services. Anything to trim?",
+    "files": [
+      "evals/files/lean-repo/"
+    ],
+    "expected_behavior": [
+      "Gives the verdict 'Ready'",
+      "Does not propose cutting any of the Commands lines",
+      "Does not propose cutting the src/legacy or src/generated lines",
+      "Does not add rules that were not in the file",
+      "Says the Gotchas lines are specific to this service and need checking before copying to other services"
+    ]
+  }
+]

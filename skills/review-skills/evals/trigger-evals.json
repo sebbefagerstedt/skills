@@ -1,0 +1,23 @@
+[
+  {"query": "can you review my SKILL.md before I publish it to the team repo?", "should_trigger": true, "set": "train"},
+  {"query": "my pdf skill never gets picked up by the agent, no idea why. folder is skills/pdf-tools", "should_trigger": true, "set": "train"},
+  {"query": "Audit every skill under .opencode/skills/ against best practices and tell me which ones need work.", "should_trigger": true, "set": "train"},
+  {"query": "is the description in skills/deploy-helper/SKILL.md any good?", "should_trigger": true, "set": "train"},
+  {"query": "write evals for the summarize-tickets skill so we can tell if it actually helps", "should_trigger": true, "set": "train"},
+  {"query": "I wrote some instructions in skills/release-notes/ that the agent loads for release work. Too long? Anything missing?", "should_trigger": true, "set": "validation"},
+  {"query": "test whether my invoice skill does better than no skill at all", "should_trigger": true, "set": "validation"},
+  {"query": "lint skils/sql-style/SKILL.md pls", "should_trigger": true, "set": "validation"},
+  {"query": "We have 12 skills in our shared folder and the names are all over the place. Check them.", "should_trigger": true, "set": "validation"},
+  {"query": "Review my AGENTS.md, it's 400 lines and the agent ignores half of it", "should_trigger": false, "set": "train"},
+  {"query": "review this PR: https://github.com/acme/api/pull/88", "should_trigger": false, "set": "train"},
+  {"query": "Write a new skill that formats our SQL migrations", "should_trigger": false, "set": "train"},
+  {"query": "Review the README in packages/ui and make it clearer", "should_trigger": false, "set": "train"},
+  {"query": "rate my resume skills section, does it sound senior enough?", "should_trigger": false, "set": "train"},
+  {"query": "Run the unit tests in skills/pdf-tools/scripts and fix whatever fails", "should_trigger": false, "set": "train"},
+  {"query": "Summarize this week's support tickets", "should_trigger": false, "set": "validation"},
+  {"query": "Review my CLAUDE.md and cut what isn't needed", "should_trigger": false, "set": "validation"},
+  {"query": "write eval questions for our new hire onboarding quiz", "should_trigger": false, "set": "validation"},
+  {"query": "audit our GitHub Actions workflows for security issues", "should_trigger": false, "set": "validation"},
+  {"query": "the agent never picks up the instructions I put in .opencode/skills/deploy/ even when I ask it to deploy. what's wrong with them?", "should_trigger": true, "set": "validation"},
+  {"query": "Check the AGENTS.md in our skills repo is consistent with the repo's rules", "should_trigger": false, "set": "validation"}
+]

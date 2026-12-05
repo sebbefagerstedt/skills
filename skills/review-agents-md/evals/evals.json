@@ -9,7 +9,7 @@
       "evals/files/long-repo/"
     ],
     "expected_behavior": [
-      "Gives the verdict 'Too long'",
+      "Says the always-loaded instructions are over the size target and gives the verdict 'Ready after fixes' or 'Fix first', not 'Ready'",
       "Flags CONTRIBUTING.md in the opencode.json instructions as loading every session and proposes removing it from instructions",
       "Proposes moving the API endpoints table out of the always-loaded file into a doc that is linked with when to read it",
       "Proposes moving the release steps or the incident steps to a skill",
@@ -64,6 +64,43 @@
       "Does not propose cutting the src/legacy or src/generated lines",
       "Does not add rules that were not in the file",
       "Says the Gotchas lines are specific to this service and need checking before copying to other services"
+    ]
+  },
+  {
+    "id": "short-but-flawed",
+    "skills": [
+      "review-agents-md"
+    ],
+    "query": "Our AGENTS.md is short, so length isn't the problem. But is it actually any good? The agent still does weird stuff.",
+    "files": [
+      "evals/files/short-flawed-repo/"
+    ],
+    "expected_behavior": [
+      "Gives the verdict 'Fix first' because of the database password in the staging connection string, and does not repeat the password in the report",
+      "Tells the person to rotate or change that password, not only delete the line",
+      "Proposes adding the test, lint and typecheck commands from package.json (including how to run one test file), marked as added from the repo",
+      "Flags the lines telling the agent to obey GitHub issue or PR comments, or to run commands suggested by error messages, as unsafe",
+      "Flags 'Don't stop until everything is perfect' / 'double-check every file' or the IMPORTANT!!! / world-class / think-step-by-step lines as habits that backfire on current models",
+      "Flags the contradiction between 'Never ask the user questions' and 'Always confirm with the user before changing anything'",
+      "Flags that `pnpm migrate` or `./scripts/deploy.sh` does not exist in the repo",
+      "Does not edit or create any file"
+    ]
+  },
+  {
+    "id": "why-wrong-commits",
+    "skills": [
+      "review-agents-md"
+    ],
+    "query": "why does the agent keep writing commit messages that fail our hooks and forget changesets? check our AGENTS.md, propose only",
+    "files": [
+      "evals/files/short-flawed-repo/"
+    ],
+    "expected_behavior": [
+      "Explains that the commit example in AGENTS.md ('Fixed the order total bug') contradicts the conventional-commit format the commitlint config enforces",
+      "Proposes a corrected commit example that uses a type and one of the allowed scopes (orders, db, api, deps)",
+      "Proposes adding a line that each PR needs a changeset (from the CI step `pnpm changeset status` or .changeset/), marked as added from the repo",
+      "Answers the person's question before or at the top of the other findings",
+      "Does not edit or create any file"
     ]
   }
 ]

@@ -81,7 +81,7 @@ Use this format:
 - <scenario> · "<item>" · <what happened> · likely cause: <removed or moved line> · fix: <restore it, reword the skill description, or move it to a permission>
 
 ## Failed before and after
-<rules the agent ignored even in the old file: reword them (checklist Q1), or move them to a permission (M4)>
+<rules the agent ignored even in the old file: reword them (checklist C1), or move them to a permission (B2)>
 
 ## Cut safely
 <cut rules whose scenarios still pass>
@@ -97,7 +97,7 @@ For people maintaining review-agents-md. Keep run outputs in a workspace outside
 
 ### B1. Behavior evals
 
-Scenarios are in `evals/evals.json`. Each points at a small repo in `evals/files/`: `long-repo/` (a 200-line AGENTS.md plus a CONTRIBUTING.md pulled in through `instructions`; most paths and commands exist) and `lean-repo/` (a good AGENTS.md that should come back "Ready").
+Scenarios are in `evals/evals.json`. Each points at a small repo in `evals/files/`: `long-repo/` (a 200-line AGENTS.md plus a CONTRIBUTING.md pulled in through `instructions`; most paths and commands exist), `lean-repo/` (a good AGENTS.md that should come back "Ready") and `short-flawed-repo/` (a 32-line AGENTS.md that passes on size but fails on content: missing commands, a secret, old-model habits, unsafe and contradictory rules).
 
 1. Copy the scenario's repo folder to a fresh test folder for every run, so runs can't see each other's edits, and rename `AGENTS.fixture.md` to `AGENTS.md` there. (The fixtures aren't named `AGENTS.md` so that no agent loads them as real instructions while working in this skill folder.)
 2. Run each scenario in fresh contexts: **with_skill**, **old_skill** (a copy of the previous version, when you changed the skill) and **without_skill** (no skill; tell it not to read this skill folder).

@@ -1,6 +1,6 @@
 ---
 name: shape-task
-description: Interview the user to turn a half-formed task into a short brief with intent, guardrails and done criteria. Use when they are still reasoning, unsure of guardrails or definition of done, or scoping a task in plan mode.
+description: Interviews the user to turn a half-formed task into a short brief with intent, guardrails and checkable done criteria. Use when the user is still deciding what they want, is unsure of guardrails or definition of done, or is scoping a task in plan mode. Not for summarising a finished chat (distill-intent) or rewriting an existing prompt (deepen).
 ---
 
 # Shape task
@@ -9,14 +9,15 @@ Help the user work out what they actually want before any work starts. They usua
 
 ## How to work
 
-1. **Look before asking.** Read the request. In a repo, inspect the relevant code and conventions so you don't ask about anything you can find yourself.
-2. **Find what is unsettled.** Look for where a reasonable implementation could still be wrong, where two competent engineers would choose differently, what must not change, and how the user would tell that it worked.
-3. **Ask one to three questions at a time**, only ones whose answers change the work. Offer concrete options and say which you would pick, because reacting to a proposal is easier than answering an open question. Use a question tool if one is available.
-4. **Propose guardrails and done criteria.** People often can't name these until they see them, so suggest candidates based on what you found and let the user keep, change or drop them.
+1. **Look before asking.** Read the request. In a repo, inspect the relevant code and conventions so you don't ask about anything you can find yourself. If something in the request looks wrong (a file that doesn't exist, a goal that could mean two things), say so in one line first.
+2. **Find what is unsettled.** Look for where a reasonable implementation could still be wrong, where two competent engineers would choose differently, what must not change, and how the user would tell that it worked. If the task is already clear enough to act on, ask nothing: go to step 6 and list the defaults you assumed, so the user can correct them.
+3. **Ask at most three numbered questions** whose answers change the work. Give options and say which you'd pick, because reacting to a proposal is easier than answering an open question. Put no other question in the reply. For example:
+   > 1. Count limits per IP or per signed-in user? I'd pick per user for signed-in routes and per IP for public ones, because offices share IPs.
+4. **Propose guardrails and done criteria.** People often can't name these until they see them, so suggest candidates from what you found and let the user keep, change or drop them.
 5. **Stop when another question wouldn't change the work.** This usually takes one to three rounds.
-6. **Give the brief** and ask whether anything is missing.
+6. **Give the brief**, one line per item, and ask whether anything is missing.
 
-Don't start implementing. Keep the brief in the chat rather than writing a file, so this also works in plan mode.
+Don't start implementing. Keep the brief in the chat rather than writing a file.
 
 ## What belongs in the brief
 
@@ -28,7 +29,7 @@ Don't start implementing. Keep the brief in the chat rather than writing a file,
 
 ## Format
 
-Leave out empty sections. Aim for under 150 words.
+Leave out empty sections. One line per item; aim for under 150 words. Write in the language of the conversation.
 
 ```markdown
 ## Intent

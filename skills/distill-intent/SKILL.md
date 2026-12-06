@@ -1,6 +1,6 @@
 ---
 name: distill-intent
-description: Distill the current conversation into a short intent brief a fresh session can act on. Use when the user asks to turn a chat into an intent, prompt, handoff or brief, or is done reasoning and wants something to paste into a new session.
+description: Distills the current conversation into a short intent brief a fresh session can act on. Use when the user is done reasoning and asks to turn the chat into a brief, handoff or prompt to paste into a new session. Not for shaping a task that hasn't been discussed yet (shape-task).
 ---
 
 # Distill intent
@@ -17,19 +17,18 @@ Turn this conversation into the shortest brief that lets an agent who hasn't see
    - How to tell the work is done
    - Non-obvious facts and gotchas
    - Pointers to key files or findings that took real effort to uncover, such as "The retry logic is in `queue/worker.py`, not the API layer"
-3. **Keep the results of a deepen round.** If the conversation includes methods, raw material or checks from the deepen skill and the user didn't reject them, carry over the ones that would change the result or how it is checked. Without this, the rigor added before the handoff is lost. Items the user accepted go in the normal sections. Items the user never accepted go only under **Optional**, never in Decisions, Guardrails or Done when. Drop any item that conflicts with, narrows or overrides something the user decided (for example, a cap on a value the user said to honour); a proposal must never quietly change a decision.
+3. **Keep the results of a deepen round.** If one happened, carry over the methods and checks the user accepted into the normal sections, and up to three they didn't accept under Optional. Never let an Optional item narrow or override a decision.
 4. **Drop everything else:**
    - The history of how the discussion got here
    - Rejected options, unless the agent is likely to suggest them again. Then add one guardrail line: "Not X, because Y."
    - Other suggestions from the assistant that the user never accepted
    - Implementation steps, unless the user required them or they came from a deepen round
-   - Anything the agent would find quickly in the code, and standard practice
+   - Anything the agent would find quickly in the code
    - Rules already covered by the project's instruction files, since the agent loads those itself. Include a rule only if this task needs an exception to it.
-5. **Don't fill gaps by guessing.** List anything essential that the chat left unsettled under Open. If the chat has no done criteria, propose them and mark each one "(proposed)" so the user can see it didn't come from them.
+5. **Don't fill gaps by guessing.** List anything essential that the chat left unsettled under Open. If you can see the files, check the paths and names the chat mentions; mark any you couldn't find. If the chat has no done criteria, propose them and mark each one "(proposed)" so the user can see it didn't come from them.
 6. **Cut before you deliver.** Remove any line the agent could do the right work without. Aim for under 150 words, counting every section, Optional included.
    - One fact per line, one short sentence each. Say each fact once: don't repeat a decision as a guardrail or a done criterion.
    - Give a reason only where the agent would otherwise reopen the decision.
-   - Optional holds at most three items: the ones most likely to catch a wrong result.
    - If still over, cut in this order: Context, then Optional, then reasons. Keep decisions and done criteria even if that means going over.
    - Always keep the instruction line under the Optional heading.
 
